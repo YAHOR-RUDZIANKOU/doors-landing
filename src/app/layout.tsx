@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ColorSchemeScript, UiKitProvider, mantineHtmlProps } from "@/ui-kit";
 import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <UiKitProvider>
           <Header />
           {children}
+          <Footer />
         </UiKitProvider>
       </body>
     </html>

@@ -1,0 +1,15 @@
+.company button[data-variant="text"] {
+  color: var(--mantine-color-white);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 400;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--mantine-color-ink-8);
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-white);
+}

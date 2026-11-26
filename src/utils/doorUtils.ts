@@ -185,5 +185,6 @@ export const getWordForm = (
   return words[2];
 };
 
-// Платёж в месяц при рассрочке на 24 месяца, округлён вверх.
 export const getMonthlyPayment = (price: number) => Math.ceil(price / 24);
+
+
