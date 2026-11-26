@@ -115,6 +115,8 @@ export type DoorVariant = {
   sourcePage: number;
 };
 
+type LockClass = 1 | 2 | 3 | 4;
+
 export type EntranceDoor = {
   id: string;
   name: string;
@@ -124,6 +126,7 @@ export type EntranceDoor = {
   style: string;
   description: string | null;
   priceFrom: number;
+  lockClass: LockClass;
   inStock: boolean | null;
   availableSeries: string[];
   defaultSeries: string | null;
@@ -143,6 +146,7 @@ export type InteriorDoor = {
   purpose: "swing" | "sliding" | "hidden";
   description: string;
   priceFrom: number;
+  lockClass: LockClass;
   material: string;
   hasGlass: boolean;
   variants: {
@@ -169,6 +173,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "swing",
     description: "МДФ + массив · распашная · без стекла",
     priceFrom: 390,
+    lockClass: 1,
     material: "МДФ на каркасе из массива",
     hasGlass: false,
     variants: interiorVariants("kalcit", "/images/doors/doorOne.png", [
@@ -185,6 +190,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "swing",
     description: "Массив · распашная · без стекла",
     priceFrom: 450,
+    lockClass: 2,
     material: "МДФ на каркасе из массива",
     hasGlass: false,
     variants: interiorVariants("alba", "/images/doors/doorTwo.png", [
@@ -201,6 +207,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "swing",
     description: "Массив · распашная · со стеклом",
     priceFrom: 520,
+    lockClass: 3,
     material: "МДФ на каркасе из массива",
     hasGlass: true,
     variants: interiorVariants("venecia", "/images/doors/doorThree.png", [
@@ -217,6 +224,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "swing",
     description: "Массив · распашная · без стекла",
     priceFrom: 480,
+    lockClass: 2,
     material: "МДФ на каркасе из массива",
     hasGlass: false,
     variants: interiorVariants("modern-interior", "/images/doors/doorFour.png", [
@@ -233,6 +241,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "swing",
     description: "Массив · распашная · со стеклом",
     priceFrom: 590,
+    lockClass: 4,
     material: "Массив дуба",
     hasGlass: true,
     variants: interiorVariants("verona", "/images/doors/doorFive.png", [
@@ -249,6 +258,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "sliding",
     description: "МДФ + массив · раздвижная · со стеклом",
     priceFrom: 520,
+    lockClass: 2,
     material: "Массив дуба",
     hasGlass: true,
     variants: interiorVariants("tuf", "/images/doors/doorSix.png", [
@@ -264,6 +274,7 @@ const interiorDoors: InteriorDoor[] = [
     purpose: "hidden",
     description: "МДФ + массив · скрытая · без стекла",
     priceFrom: 690,
+    lockClass: 1,
     material: "МДФ на каркасе из массива",
     hasGlass: false,
     variants: interiorVariants("onyx", "/images/doors/doorSeven.png", [
