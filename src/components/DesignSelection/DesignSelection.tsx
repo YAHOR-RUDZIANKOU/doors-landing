@@ -16,7 +16,7 @@ import { designCards } from "@/data/data";
 
 export default function DesignSelection() {
   return (
-    <Section pt={160}>
+    <Section pt={80}>
       <Container>
         <Stack gap="lg">
           <Title order={2}>Отделка, цвет и рисунок — на ваш выбор</Title>
