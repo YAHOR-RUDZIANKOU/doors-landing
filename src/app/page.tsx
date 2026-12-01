@@ -5,6 +5,7 @@ import DoorsSlider from "@/components/DoorsSlider/DoorsSlider";
 import DoorAccessories from "@/components/DoorAccessories/DoorAccessories";
 import InteriorDoors from "@/components/InteriorDoors/InteriorDoors";
 import InstallationProcess from "@/components/InstallationProcess/InstallationProcess";
+import CompletedWorks from "@/components/CompletedWorks/CompletedWorks";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <PopularDoors />
       <InteriorDoors />
       <InstallationProcess />
+      <CompletedWorks />
     </Box>
   );
 }
