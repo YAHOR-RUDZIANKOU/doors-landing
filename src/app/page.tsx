@@ -6,6 +6,7 @@ import DoorAccessories from "@/components/DoorAccessories/DoorAccessories";
 import InteriorDoors from "@/components/InteriorDoors/InteriorDoors";
 import InstallationProcess from "@/components/InstallationProcess/InstallationProcess";
 import CompletedWorks from "@/components/CompletedWorks/CompletedWorks";
+import LocationInfo from "@/components/LocationInfo/LocationInfo";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <InteriorDoors />
       <InstallationProcess />
       <CompletedWorks />
+      <LocationInfo />
     </Box>
   );
 }
