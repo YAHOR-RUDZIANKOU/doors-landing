@@ -28,15 +28,16 @@ import CatalogHero from "./CatalogHero/CatalogHero";
 
 type SortBy = "rich" | "cheap";
 
-const CatalogPage = () => {
+type CatalogPageProps = {
+  initialFilter: ActiveFilter;
+};
+
+const CatalogPage = ({ initialFilter }: CatalogPageProps) => {
   const [sortBy, setSortBy] = useState<SortBy>("cheap");
-  const [activeFilter, setActiveFilter] = useState<ActiveFilter>({
-    type: "entrance",
-    subtype: null,
-  });
+  const [activeFilter, setActiveFilter] = useState(initialFilter);
   const [priceRange, setPriceRange] = useState<[number, number]>([
-    priceStatic.entrance.min,
-    priceStatic.entrance.max,
+    priceStatic[initialFilter.type].min,
+    priceStatic[initialFilter.type].max,
   ]);
   const [selectedSheetThickness, setSelectedSheetThickness] = useState<
     number[]

@@ -44,7 +44,7 @@ const InteriorDoors = () => {
             ))}
           </SimpleGrid>
 
-          <Link href={ROUTES.catalog} tone="accent" fz="lg" fw={600}>
+          <Link href={ROUTES.catalogInterior} tone="accent" fz="lg" fw={600}>
             Все межкомнатные — {count}{" "}
             {getWordForm(count, ["модель", "модели", "моделей"])} →
           </Link>

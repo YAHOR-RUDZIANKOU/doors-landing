@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { AppBar, Container, Group, Link, Stack, Text } from "@/ui-kit";
+import { mandarinContact } from "@/data/salonContacts";
 import ContactButton from "../ContactButton/ContactButton";
 import HeaderNavigation from "./HeaderNavigation/HeaderNavigation";
 
@@ -28,11 +29,11 @@ const Header = () => {
 
           <Group gap="xl">
             <Stack gap={0}>
-              <Link href="tel:+375445541004" tone="inverse" fz="xl" fw={700}>
-                +375 (44) 554-10-04
+              <Link href={`tel:${mandarinContact.tel}`} tone="inverse" fz="xl" fw={700}>
+                {mandarinContact.phone}
               </Link>
               <Text tone="inverseMuted" fz="sm">
-                ежедневно 9:00–20:00
+                ежедневно 10:00–20:00
               </Text>
             </Stack>
 

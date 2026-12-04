@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
+import { karuselContact, mandarinContact } from "@/data/salonContacts";
 import { Box, Container, Flex, Link, Section, Stack, Text, Title } from "@/ui-kit";
 import { faq } from "./faq";
 import classes from "./FAQSection.module.css";
@@ -21,9 +22,13 @@ const FAQSection = () => {
             <Text tone="muted" maw={290}>
               Не нашли ответ — позвоните, ответим за пару минут.
             </Text>
-            <Link href="tel:+375445541004" tone="accent" ff="monospace" fw={700}>
-              +375 (44) 554-10-04
-            </Link>
+            <Stack gap={4} align="flex-start">
+              {[mandarinContact, karuselContact].map(({ phone, tel }) => (
+                <Link key={tel} href={`tel:${tel}`} tone="accent" ff="monospace" fw={700}>
+                  {phone}
+                </Link>
+              ))}
+            </Stack>
           </Stack>
 
           <Box

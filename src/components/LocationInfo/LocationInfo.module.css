@@ -18,6 +18,16 @@
   background-color: var(--mantine-color-ink-1);
 }
 
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--mantine-color-ink-8);
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-white);
+}
+
 .mapFrame,
 .mapPlaceholder {
   position: absolute;

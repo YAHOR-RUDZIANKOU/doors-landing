@@ -1,4 +1,5 @@
 import { Box, Group, Stack, Text } from "@/ui-kit";
+import { socialLinks } from "@/utils/iconsUtils";
 import classes from "./LocationInfo.module.css";
 
 export type Salon = {
@@ -48,6 +49,22 @@ const SalonDetails = ({ salon }: { salon: Salon }) => (
         {salon.phone}
       </Text>
     </Stack>
+
+    <Group gap="xs">
+      {socialLinks.map(({ label, href, target, icon }) => (
+        <Box
+          key={label}
+          component="a"
+          href={href || undefined}
+          target={target}
+          rel={target ? "noopener noreferrer" : undefined}
+          aria-label={label}
+          className={classes.socialLink}
+        >
+          {icon}
+        </Box>
+      ))}
+    </Group>
 
     <Box className={classes.map}>
       {salon.mapEmbedUrl ? (

@@ -1,5 +1,6 @@
 import ContactButton from "@/components/ContactButton/ContactButton";
 import LogoIcon from "@/components/LogoIcon/LogoIcon";
+import { karuselContact, mandarinContact } from "@/data/salonContacts";
 import { ROUTES } from "@/navigation";
 import {
   Box,
@@ -14,7 +15,13 @@ import {
 import { socialLinks } from "@/utils/iconsUtils";
 import classes from "./Footer.module.css";
 
-const catalogLinks = ["Входные в квартиру", "Входные в дом", "Межкомнатные"];
+const catalogLinks = [
+  { label: "Входные в квартиру", href: ROUTES.catalogApartment },
+  { label: "Входные в дом", href: ROUTES.catalogHouse },
+  { label: "Межкомнатные", href: ROUTES.catalogInterior },
+];
+
+const contacts = [mandarinContact, karuselContact];
 
 const Footer = () => {
   return (
@@ -43,10 +50,17 @@ const Footer = () => {
             <Text tone="inverseMuted" fz="xs">
               Каталог
             </Text>
-            {catalogLinks.map((label) => (
-              <Link key={label} href={ROUTES.catalog} tone="inverse" fz="sm">
+            {catalogLinks.map(({ label, href }) => (
+              <Box
+                key={label}
+                component="a"
+                href={href}
+                c="white"
+                fz="sm"
+                style={{ textDecoration: "none" }}
+              >
                 {label}
-              </Link>
+              </Box>
             ))}
           </Stack>
 
@@ -62,25 +76,35 @@ const Footer = () => {
 
           <Stack gap="sm" align="flex-start">
             <Text tone="inverseMuted" fz="xs">
-              Салон
+              Салоны
             </Text>
-            <Text tone="inverse" fz="sm">
-              Гомель, [адрес салона]
-            </Text>
+            <Stack gap={4}>
+              {contacts.map(({ address, store }) => (
+                <Text key={address} tone="inverse" fz="sm">
+                  {address}, {store}
+                </Text>
+              ))}
+            </Stack>
             <Text tone="inverseMuted" fz="sm">
               Пн–Сб 9:00–20:00
               <br />
               Вс 10:00–17:00
             </Text>
-            <Text tone="inverse" fw={600}>
-              +375 (29) 000-00-00
-            </Text>
+            <Stack gap={4}>
+              {contacts.map(({ phone, tel }) => (
+                <Link key={tel} href={`tel:${tel}`} tone="inverse" fw={600}>
+                  {phone}
+                </Link>
+              ))}
+            </Stack>
             <Group gap="xs">
-              {socialLinks.map(({ label, href, icon }) => (
+              {socialLinks.map(({ label, href, target, icon }) => (
                 <Box
                   key={label}
                   component="a"
                   href={href || undefined}
+                  target={target}
+                  rel={target ? "noopener noreferrer" : undefined}
                   aria-label={label}
                   className={classes.socialLink}
                 >
@@ -95,7 +119,7 @@ const Footer = () => {
         <Divider color="ink.8" mt={44} mb="lg" />
         <Group justify="space-between" gap="xs">
           <Text tone="inverseMuted" fz="xs">
-            © 2026 ООО «Стальная линия» · УНП [номер]
+            © 2026 ООО «ТопДорс» · УНП 491706978
           </Text>
           <Text tone="inverse" fz="xs">
             Политика конфиденциальности

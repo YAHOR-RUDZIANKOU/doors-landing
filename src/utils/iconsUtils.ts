@@ -1,5 +1,6 @@
 import { Send } from "lucide-react";
 import { createElement } from "react";
+import { karuselContact } from "@/data/salonContacts";
 
 const svgProps = {
   viewBox: "0 0 24 24",
@@ -8,13 +9,24 @@ const svgProps = {
   fill: "none",
   stroke: "currentColor",
   strokeWidth: 1.75,
+  "aria-hidden": true,
+};
+
+const messengerNumber = karuselContact.tel.slice(1);
+const messengerSvgProps = {
+  ...svgProps,
+  width: 20,
+  height: 20,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
 };
 
 export const socialLinks = [
-  { label: "Telegram", href: "", icon: createElement(Send, { size: 16 }) },
+  { label: "Telegram", href: "", icon: createElement(Send, { size: 16, "aria-hidden": true }) },
   {
     label: "Instagram",
-    href: "",
+    href: "https://www.instagram.com/dveri_gomel_sl/",
+    target: "_blank",
     icon: createElement(
       "svg",
       svgProps,
@@ -31,28 +43,31 @@ export const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "",
+    href: `https://wa.me/${messengerNumber}`,
+    target: "_blank",
     icon: createElement(
       "svg",
-      { ...svgProps, strokeLinecap: "round", strokeLinejoin: "round" },
-      createElement("path", { d: "M4.5 17a9 9 0 1 1 3.2 3L3 21Z" }),
+      messengerSvgProps,
+      createElement("path", { d: "M4.5 17A9 9 0 1 1 8 20l-5 1Z" }),
       createElement("path", {
-        d: "M8 8c0 4 4 8 8 8l1-2-3-1-1 1c-1.4-.7-2.3-1.6-3-3l1-1-1-3Z",
+        d: "m9 8 1.3 2.2-1 1a6 6 0 0 0 3.5 3.5l1-1L16 15a1.5 1.5 0 0 1-1.5 1.5 8 8 0 0 1-7-7A1.5 1.5 0 0 1 9 8Z",
       }),
     ),
   },
   {
     label: "Viber",
-    href: "",
+    href: "/api/viber-redirect",
+    target: "_blank",
     icon: createElement(
       "svg",
-      { ...svgProps, strokeLinecap: "round", strokeLinejoin: "round" },
+      messengerSvgProps,
       createElement("path", {
         d: "M7 18H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-4 4Z",
       }),
       createElement("path", {
-        d: "M8 8c0 4 4 7 7 7l1-2-2-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2Z",
+        d: "m8.5 8 1.5 2-1 1a5 5 0 0 0 2.5 2.5l1-1 2 1.5a1 1 0 0 1-1 1 6 6 0 0 1-6-6 1 1 0 0 1 1-1Z",
       }),
+      createElement("path", { d: "M14 7a4 4 0 0 1 4 4m-4-1.5a1.5 1.5 0 0 1 1.5 1.5" }),
     ),
   },
 ];

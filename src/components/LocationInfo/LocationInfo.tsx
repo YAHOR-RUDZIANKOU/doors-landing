@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Form from "@/components/ConsultationForm/Form";
+import { karuselContact, mandarinContact } from "@/data/salonContacts";
 import {
   Box,
   Card,
@@ -18,9 +19,9 @@ const salons: Salon[] = [
   {
     id: "salon-1",
     label: "Речицкий проспект, 5В",
-    address: "Гомель, Речицкий проспект, 5В\nТЦ «Мандарин Плаза»",
+    address: `${mandarinContact.address}\n${mandarinContact.store}`,
     hours: "Пн–Сб 10:00–20:00\nВс 11:00–19:00",
-    phone: "+375 (44) 728-46-36",
+    phone: mandarinContact.phone,
     parking: "Бесплатная, у входа",
     mapEmbedUrl:
       "https://yandex.by/map-widget/v1/?ll=30.961447%2C52.417057&mode=search&oid=170011467189&ol=biz&z=13",
@@ -28,9 +29,9 @@ const salons: Salon[] = [
   {
     id: "salon-2",
     label: "Советская, 149",
-    address: "Гомель, ул. Советская, 149\nТЦ «Карусель»",
+    address: `${karuselContact.address}\n${karuselContact.store}`,
     hours: "Пн–Сб 10:00–20:00\nВс 11:00–19:00",
-    phone: "+375 (44) 777-97-27",
+    phone: karuselContact.phone,
     parking: "Бесплатная, у входа",
     mapEmbedUrl:
       "https://yandex.by/map-widget/v1/?ll=30.982409%2C52.469676&mode=search&oid=24992125565&ol=biz&z=16",
