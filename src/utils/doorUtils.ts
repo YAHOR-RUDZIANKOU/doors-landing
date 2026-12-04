@@ -39,6 +39,37 @@ export const getDoorSeries = (door: Door) =>
     ? series[door.defaultSeries ?? door.availableSeries[0]]
     : undefined;
 
+export const getSimilarDoors = (currentDoor: Door, allDoors: Door[]) => {
+  const matchesSeriesOrMaterial = (door: Door) => {
+    if (currentDoor.kind === "interior") {
+      return door.kind === "interior" && door.material === currentDoor.material;
+    }
+
+    return (
+      door.kind === "entrance" &&
+      currentDoor.defaultSeries !== null &&
+      door.defaultSeries === currentDoor.defaultSeries
+    );
+  };
+
+  return allDoors
+    .filter((door) => door.kind === currentDoor.kind && door.id !== currentDoor.id)
+    .sort((first, second) => {
+      const byPurpose =
+        Number(second.purpose === currentDoor.purpose) -
+        Number(first.purpose === currentDoor.purpose);
+      const bySeriesOrMaterial =
+        Number(matchesSeriesOrMaterial(second)) -
+        Number(matchesSeriesOrMaterial(first));
+      const byPrice =
+        Math.abs(first.priceFrom - currentDoor.priceFrom) -
+        Math.abs(second.priceFrom - currentDoor.priceFrom);
+
+      return byPurpose || bySeriesOrMaterial || byPrice;
+    })
+    .slice(0, 4);
+};
+
 export const purposeLabels: Record<Door["purpose"], string> = {
   apartment: "для квартиры",
   house: "для дома",

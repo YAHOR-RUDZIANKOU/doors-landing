@@ -3,6 +3,7 @@ import type { Door } from "@/data/data";
 import { PAGE_TITLES, ROUTES } from "@/navigation";
 import DoorOverview from "./DoorOverview/DoorOverview";
 import DoorSpecs from "./DoorSpecs/DoorSpecs";
+import SimilarDoors from "../SimilarDoors/SimilarDoors";
 
 type DoorPageProps = {
   currentDoor: Door;
@@ -32,6 +33,8 @@ const DoorPage = ({ currentDoor }: DoorPageProps) => {
       </Section>
 
       {currentDoor.kind === "entrance" && <DoorSpecs door={currentDoor} />}
+
+      <SimilarDoors currentDoor={currentDoor} />
     </>
   );
 };

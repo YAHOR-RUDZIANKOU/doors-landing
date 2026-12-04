@@ -29,7 +29,7 @@ const HeaderNavigation = () => {
             key={link.href}
             href={link.href}
             label={link.label}
-            isActive={pathname === link.href}
+            isActive={pathname === link.href || pathname.startsWith(`${link.href}/`)}
           />
         ))}
       </Group>
